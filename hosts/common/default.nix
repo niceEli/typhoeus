@@ -27,6 +27,7 @@
     extraBin = with pkgs; [
       { src = "${coreutils}/bin/install"; }
       { src = "${coreutils}/bin/mv"; }
+      { src = "${coreutils}/bin/test"; }
     ];
   };
 
