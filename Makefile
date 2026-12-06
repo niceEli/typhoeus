@@ -1,5 +1,9 @@
 HOST ?= $(shell hostname)
 
+DETERMINATE_OPTS = \
+	--option extra-substituters https://install.determinate.systems \
+	--option extra-trusted-public-keys cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM=
+
 switch:
 	nh os switch . -H $(HOST)
 boot:
@@ -10,7 +14,7 @@ update-boot:
 	nh os boot . -H $(HOST) -u
 
 bootstrap:
-	sudo nixos-rebuild switch --flake .#$(HOST)
+	sudo nixos-rebuild switch --flake .#$(HOST) $(DETERMINATE_OPTS)
 
 HOME_CFG ?= $(shell hostname -s)
 home-switch:
@@ -18,4 +22,7 @@ home-switch:
 home-bootstrap:
 	nix run home-manager/master -- switch --flake .#$(HOME_CFG)
 
-.PHONY: switch boot update update-boot bootstrap home-switch home-bootstrap
+determinate-install:
+	curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
+
+.PHONY: switch boot update update-boot bootstrap home-switch home-bootstrap determinate-install
