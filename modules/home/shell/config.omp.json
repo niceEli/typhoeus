@@ -12,7 +12,7 @@
           "type": "session",
           "style": "plain",
           "foreground": "#45F1C2",
-          "template": "\ueb99 {{ .UserName }} on"
+          "template": "\ueb99 {{ .UserName }}@{{ .HostName }} on"
         },
         {
           "type": "path",
@@ -37,9 +37,9 @@
         {
           "type": "nix-shell",
           "style": "plain",
-          "powerline_symbol": "\ue0b0",
+          "foreground": "#14A5AE",
           "template": "\uf313 {{ .Type }} ",
-          "foreground": "#14A5AE"
+          "powerline_symbol": "\ue0b0"
         }
       ]
     },

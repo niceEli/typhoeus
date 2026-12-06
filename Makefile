@@ -12,4 +12,10 @@ update-boot:
 bootstrap:
 	sudo nixos-rebuild switch --flake .#$(HOST)
 
-.PHONY: switch boot bootstrap
+HOME_CFG ?= $(shell hostname -s)
+home-switch:
+	nh home switch . -c $(HOME_CFG)
+home-bootstrap:
+	nix run home-manager/master -- switch --flake .#$(HOME_CFG)
+
+.PHONY: switch boot update update-boot bootstrap home-switch home-bootstrap

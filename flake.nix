@@ -1,5 +1,5 @@
 {
-  description = "niceeli's NixOS-WSL system flake";
+  description = "niceeli's configuration flake";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -36,6 +36,29 @@
           specialArgs = { inherit inputs; };
           modules = [ ./hosts/${name} ];
         };
+
+      mkHome =
+        {
+          system ? "x86_64-linux",
+          username ? "niceeli",
+          modules ? [ ],
+        }:
+        inputs.home-manager.lib.homeManagerConfiguration {
+          pkgs = import nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+          };
+          extraSpecialArgs = { inherit inputs; };
+          modules = [
+            ./modules/home
+            ./homes/server.nix
+            {
+              home.username = username;
+              home.homeDirectory = if username == "root" then "/root" else "/home/${username}";
+            }
+          ]
+          ++ modules;
+        };
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [
@@ -46,6 +69,13 @@
         nixosConfigurations = {
           desktop = mkHost "desktop";
           laptop = mkHost "laptop";
+        };
+
+        homeConfigurations = {
+          server = mkHome { };
+          server-aarch64 = mkHome { system = "aarch64-linux"; };
+
+          node1 = mkHome { modules = [ ./homes/node1.nix ]; }; # node1.sashasen.stream
         };
       };
 

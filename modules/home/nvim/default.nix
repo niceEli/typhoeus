@@ -1,9 +1,13 @@
 {
+  config,
   pkgs,
   inputs,
   lib,
   ...
 }:
+let
+  full = !config.niceeli.isServer;
+in
 {
   programs.nixvim = {
     enable = true;
@@ -35,29 +39,6 @@
       loaded_zipPlugin = 1;
 
       compile_mode.bang_expansion = true;
-
-      clipboard = {
-        name = "WSL Clipboard";
-        copy = {
-          "+" = [ "clip.exe" ];
-          "*" = [ "clip.exe" ];
-        };
-        paste = {
-          "+" = [
-            "powershell.exe"
-            "-NoProfile"
-            "-Command"
-            "[Console]::Out.Write((Get-Clipboard -Raw).Replace(\"`r\", \"\"))"
-          ];
-          "*" = [
-            "powershell.exe"
-            "-NoProfile"
-            "-Command"
-            "[Console]::Out.Write((Get-Clipboard -Raw).Replace(\"`r\", \"\"))"
-          ];
-        };
-        cache_enabled = false;
-      };
     };
 
     opts = {

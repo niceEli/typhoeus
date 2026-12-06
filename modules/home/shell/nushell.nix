@@ -1,4 +1,9 @@
-{ config, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   home.sessionVariables = {
     CARGO_HOME = "${config.xdg.dataHome}/cargo";
@@ -13,6 +18,7 @@
   programs = {
     nushell = {
       enable = true;
+      loadSessionVariables = true;
 
       settings.edit_mode = "vi";
 
@@ -20,15 +26,6 @@
         q = "exit";
         ll = "ls -l";
         nd = "nix develop -c nu";
-        scoop = "pwsh.exe C:/Users/niceEli/scoop/shims/scoop.ps1";
-        winget = "winget.exe";
-        choco = "choco.exe";
-        wsl = "wsl.exe";
-        mpv = "mpv.exe";
-        ffmpeg = "ffmpeg.exe";
-        ffplay = "ffplay.exe";
-        ffprobe = "ffprobe.exe";
-        pwsh = "pwsh.exe";
         e = "nvim";
         t = "tmux";
       };
@@ -42,16 +39,19 @@
           }
         ]
 
-        $env.config.hooks.command_not_found = {|cmd|
-          let exe = $"($cmd).exe"
-          if (which $exe | is-empty) == false {
-            $"did you mean ($exe)?"
-          }
-        }
-
         def nix-develop [...args] {
           nix develop ...$args -c nu
         }
+      '';
+    };
+
+    bash = {
+      enable = true;
+      initExtra = lib.mkIf config.niceeli.autostartNushell ''
+        if [[ $(ps --no-header --pid=$PPID --format=comm) != "nu" ]] && [[ -z "$BASH_EXECUTION_STRING" ]]; then
+          shopt -q login_shell && LOGIN_OPTION='--login' || LOGIN_OPTION=""
+          exec ${pkgs.nushell}/bin/nu $LOGIN_OPTION
+        fi
       '';
     };
 

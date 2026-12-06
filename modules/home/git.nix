@@ -1,53 +1,18 @@
 {
+  config,
+  lib,
   pkgs,
-  osConfig,
-  inputs,
   ...
 }:
 let
-  gpg-key = osConfig.niceeli.gpgKey;
+  cfg = config.niceeli;
+  hasKey = cfg.gpgKey != null;
 in
 {
-  xdg = {
-    enable = true;
-    userDirs = {
-      enable = true;
-      createDirectories = true;
-    };
-  };
-
-  imports = [
-    inputs.nixvim.homeModules.nixvim
-    ./nvim
-    ./shell/nushell.nix
-    ./shell/tmux.nix
-  ];
-
-  home = {
-    username = "niceeli";
-    homeDirectory = "/home/niceeli";
-    stateVersion = osConfig.system.stateVersion;
-
-    packages = with pkgs; [
-      ripgrep
-      fd
-      jq
-      btop
-      fastfetch
-      lazygit
-      subversion
-      act
-    ];
-  };
-
   programs = {
-    home-manager.enable = true;
-
-    gpg = {
+    gpg = lib.mkIf hasKey {
       enable = true;
-      settings = {
-        default-key = gpg-key;
-      };
+      settings.default-key = cfg.gpgKey;
     };
 
     git = {
@@ -106,10 +71,7 @@ in
           };
         };
 
-        commit = {
-          verbose = true;
-          gpgsign = true;
-        };
+        commit.verbose = true;
 
         status = {
           branch = true;
@@ -143,49 +105,18 @@ in
         rerere.enabled = true;
         rerere.autoupdate = true;
       };
-      signing = {
-        key = gpg-key;
+
+      signing = lib.mkIf hasKey {
+        key = cfg.gpgKey;
         signByDefault = true;
       };
     };
 
-    gh.enable = true;
-
-    nushell = {
-      enable = true;
-      loadSessionVariables = true;
-    };
-
-    bash = {
-      enable = true;
-      initExtra = ''
-        if [[ $(ps --no-header --pid=$PPID --format=comm) != "nu" ]] && [[ -z "$BASH_EXECUTION_STRING" ]]; then
-          shopt -q login_shell && LOGIN_OPTION='--login' || LOGIN_OPTION=""
-          exec ${pkgs.nushell}/bin/nu $LOGIN_OPTION
-        fi
-      '';
-    };
-
-    oh-my-posh = {
-      enable = true;
-      enableNushellIntegration = true;
-      settings = builtins.fromJSON (builtins.readFile ./shell/config.omp.json);
-    };
-
-    yazi = {
-      enable = true;
-      enableNushellIntegration = true;
-    };
-
-    devenv = {
-      enable = true;
-      enableNushellIntegration = true;
-    };
+    gh.enable = !cfg.isServer;
   };
-  services = {
-    gpg-agent = {
-      enable = true;
-      pinentry.package = pkgs.pinentry-curses;
-    };
+
+  services.gpg-agent = lib.mkIf hasKey {
+    enable = true;
+    pinentry.package = pkgs.pinentry-curses;
   };
 }

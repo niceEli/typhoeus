@@ -1,35 +1,14 @@
-{ inputs, pkgs, ... }:
+{
+  inputs,
+  config,
+  pkgs,
+  ...
+}:
 {
   imports = [
     ./options.nix
-    inputs.nixos-wsl.nixosModules.default
     inputs.home-manager.nixosModules.home-manager
   ];
-
-  wsl = {
-    enable = true;
-    defaultUser = "niceeli";
-
-    interop = {
-      includePath = true;
-      register = true;
-    };
-
-    useWindowsDriver = true;
-
-    wslConf.automount = {
-      enabled = true;
-      mountFsTab = true;
-    };
-
-    docker-desktop.enable = true;
-
-    extraBin = with pkgs; [
-      { src = "${coreutils}/bin/install"; }
-      { src = "${coreutils}/bin/mv"; }
-      { src = "${coreutils}/bin/test"; }
-    ];
-  };
 
   nix.settings = {
     experimental-features = [
@@ -63,7 +42,6 @@
     wget
     curl
     xdg-utils
-    wsl-open
     fuse
     fuse3
     appimage-run
@@ -73,7 +51,11 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     extraSpecialArgs = { inherit inputs; };
-    users.niceeli = import ../../home/niceeli.nix;
+    users.niceeli = {
+      imports = [ ../home ];
+      niceeli.gpgKey = config.niceeli.gpgKey;
+      home.stateVersion = config.system.stateVersion;
+    };
   };
 
   time.timeZone = "America/Toronto";

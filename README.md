@@ -1,19 +1,5 @@
-# Nix Flake (WSL)
+# Typhoeus
 
-My Nix Flake config for WSL
+![Typhoeus](https://file.garden/ahB09YAZ2n1VWUar/typhoeus3.png)
 
-### Installation
-
-Run the following command to install:
-
-```sh
-make
-```
-
-### Updating
-
-To update the flake and its dependencies, run:
-
-```sh
-make update
-```
+My Nix Flake config
