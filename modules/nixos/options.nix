@@ -8,4 +8,12 @@
       null disables gpg/signing.
     '';
   };
+
+  options.niceeli.wsldpi = lib.mkOption {
+    type = lib.types.float;
+    default = 1.25;
+    description = ''
+      The DPI of the monitor (1 = 100%)
+    '';
+  };
 }
