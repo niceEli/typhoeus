@@ -38,9 +38,5 @@ in
 
   programs = {
     home-manager.enable = true;
-    devenv = {
-      enable = true;
-      enableNushellIntegration = true;
-    };
   };
 }
