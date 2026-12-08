@@ -59,7 +59,6 @@
           extraSpecialArgs = { inherit inputs; };
           modules = [
             ./modules/home
-            ./homes/server.nix
             {
               home.username = username;
               home.homeDirectory = if username == "root" then "/root" else "/home/${username}";
@@ -80,9 +79,6 @@
         };
 
         homeConfigurations = {
-          server = mkHome { };
-          server-aarch64 = mkHome { system = "aarch64-linux"; };
-
           node1 = mkHome { modules = [ ./homes/node1.nix ]; }; # node1.sashasen.stream
         };
       };
