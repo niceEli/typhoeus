@@ -2,7 +2,7 @@
   description = "niceeli's configuration flake";
 
   inputs = {
-    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1"; # "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1";
     flake-parts.url = "github:hercules-ci/flake-parts";
 
     determinate = {
@@ -40,7 +40,7 @@
           system = "x86_64-linux";
           specialArgs = { inherit inputs; };
           modules = [
-            inputs.determinate.nixosModules.default # Determinate Nix (determinate-nixd)
+            inputs.determinate.nixosModules.default
             ./hosts/${name}
           ];
         };
@@ -87,69 +87,7 @@
         { pkgs, ... }:
         {
           formatter = pkgs.nixfmt-tree;
-          apps =
-            let
-              mkTask =
-                name: deps: script:
-                pkgs.writeShellApplication {
-                  inherit name;
-                  runtimeInputs = deps;
-                  text = script;
-                };
-            in
-            {
-              switch.program = mkTask "switch" [ pkgs.nh ] ''
-                nh os switch . -H "''${HOST:-$(hostname)}" "$@"
-              '';
-
-              boot.program = mkTask "boot" [ pkgs.nh ] ''
-                nh os boot . -H "''${HOST:-$(hostname)}" "$@"
-              '';
-
-              update.program = mkTask "update" [ pkgs.nh ] ''
-                nh os switch . -H "''${HOST:-$(hostname)}" -u "$@"
-              '';
-
-              update-boot.program = mkTask "update-boot" [ pkgs.nh ] ''
-                nh os boot . -H "''${HOST:-$(hostname)}" -u "$@"
-              '';
-
-              bootstrap.program =
-                mkTask "bootstrap"
-                  [
-                    pkgs.nixos-rebuild
-                    pkgs.sudo
-                  ]
-                  ''
-                    sudo nixos-rebuild switch \
-                      --flake ".#''${HOST:-$(hostname)}" \
-                      --option extra-substituters https://install.determinate.systems \
-                      --option extra-trusted-public-keys \
-                        cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM= \
-                      "$@"
-                  '';
-
-              home-switch.program = mkTask "home-switch" [ pkgs.nh ] ''
-                nh home switch . -c "''${HOME_CFG:-$(hostname -s)}" "$@"
-              '';
-
-              home-bootstrap.program = mkTask "home-bootstrap" [ pkgs.nix ] ''
-                nix run home-manager/master -- switch \
-                  --flake ".#''${HOME_CFG:-$(hostname -s)}" "$@"
-              '';
-
-              determinate-install.program =
-                mkTask "determinate-install"
-                  [
-                    pkgs.curl
-                    pkgs.bash
-                  ]
-                  ''
-                    curl --proto '=https' --tlsv1.2 -sSfL \
-                      https://install.determinate.systems/nix \
-                      | bash -s -- install "$@"
-                  '';
-            };
+          imports = [ ./tasks.nix ];
           devShells.default = pkgs.mkShell {
             packages = with pkgs; [
               nixfmt
