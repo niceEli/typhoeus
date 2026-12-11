@@ -33,6 +33,7 @@ in
       ++ lib.optionals (!cfg.isServer) [
         subversion
         act
+        bitwarden-cli
       ];
   };
 

@@ -10,9 +10,10 @@ let
     };
     meta.description = description;
   };
+
 in
 {
-  apps = {
+  apps = rec {
     switch = mkTask "switch" "Build and activate the NixOS configuration." [ pkgs.nh ] ''
       nh os switch . -H "''${HOST:-$(hostname)}" "$@"
     '';
@@ -76,5 +77,7 @@ in
             https://install.determinate.systems/nix \
             | bash -s -- install "$@"
         '';
+
+    default = switch;
   };
 }
