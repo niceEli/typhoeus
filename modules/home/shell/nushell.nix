@@ -66,5 +66,10 @@
       nix-direnv.enable = true;
       enableNushellIntegration = true;
     };
+
+    atuin = {
+      enable = true;
+      enableNushellIntegration = true;
+    };
   };
 }

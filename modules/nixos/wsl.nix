@@ -25,6 +25,8 @@ in
 
     useWindowsDriver = true;
 
+    startMenuLaunchers = true;
+
     wslConf.automount = {
       enabled = true;
       mountFsTab = true;
@@ -54,5 +56,8 @@ in
     systemPackages = [ pkgs.wsl-open ];
   };
 
-  home-manager.users.niceeli.niceeli.wsl.enable = true;
+  home-manager.users.niceeli.niceeli = {
+    wsl.enable = true;
+    dpi = config.niceeli.wsldpi;
+  };
 }
