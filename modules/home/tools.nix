@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   programs = {
     devenv = {
@@ -6,9 +11,26 @@
       enableNushellIntegration = true;
     };
 
-    yazi = lib.mkIf (!config.niceeli.isServer) {
+  }
+  // lib.optionalAttrs (!config.niceeli.isServer) {
+    yazi = {
       enable = true;
       enableNushellIntegration = true;
+    };
+
+    kitty = {
+      enable = true;
+      font = {
+        package = pkgs.departure-mono;
+        name = "DepartureMono Regular";
+        size = 14 * config.niceeli.dpi;
+      };
+      settings = {
+        remember_window_size = "no";
+        initial_window_width = "140c";
+        initial_window_height = "35c";
+        shell = "${pkgs.nushell}/bin/nu";
+      };
     };
   };
 }

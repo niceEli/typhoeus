@@ -32,5 +32,11 @@
       default = !config.niceeli.isServer;
       description = "Make interactive bash exec into nushell.";
     };
+
+    dpi = lib.mkOption {
+      type = lib.types.float;
+      default = 1.0;
+      description = "The DPI of the screen (decimal)";
+    };
   };
 }
