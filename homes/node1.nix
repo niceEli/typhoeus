@@ -6,6 +6,9 @@
 
   targets.genericLinux.enable = true;
 
+  # this is because alpine is openrc (it errors without it)
+  systemd.user.enable = false;
+
   nix = {
     package = pkgs.nix;
     settings.experimental-features = [
