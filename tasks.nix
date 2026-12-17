@@ -35,6 +35,24 @@ in
           nh os boot . -H "''${HOST:-$(hostname)}" -u "$@"
         '';
 
+    # NixOS-WSL + newer nixpkgs: the `binsh` activation snippet builds /.bin.tmp and
+    # mv's it over /bin. If a stale /.bin.tmp is left over from an older generation,
+    # such as from originally setting up wsl, or /bin is a symlink/file instead
+    # of a real dir, that mv fails with "cannot overwrite non-directory '/bin'
+    # with directory '/.bin.tmp'" and the whole activation is aborted.
+    #
+    # This is very upsetting that it happens, since this is considered not "pure"
+    # however what else can I do?
+    wsl-fix-bin-FUmicrosoft = mkTask "wsl-fix-bin-FUmicrosoft" "Fix wsl bin from breaking" [ ] ''
+      sudo rm -rf /.bin.tmp
+
+      if [ -L /bin ] || [ -f /bin ]; then
+        sudo rm -f /bin
+      fi
+
+      echo "Cleaned up. Now re-run: nix run .#switch (or .#update)"
+    '';
+
     bootstrap =
       mkTask "bootstrap"
         "Build and activate the NixOS configuration using the initial FlakeHub cache setup."
