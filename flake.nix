@@ -58,7 +58,7 @@
           };
           extraSpecialArgs = { inherit inputs; };
           modules = [
-            ./modules/home
+            inputs.self.homeModules.default
             {
               home.username = username;
               home.homeDirectory = if username == "root" then "/root" else "/home/${username}";
@@ -73,6 +73,18 @@
       ];
 
       flake = {
+        # to use, make nixpkgs and home-manager inputs follows your versions,
+        # also in your home configuration make sure to use `typhoeus.homeModules.default`
+        # as a module
+        # (This comment is for the future when matthew sets up kyojin)
+        homeModules.default = {
+          imports = [
+            inputs.nixvim.homeModules.nixvim
+            ./modules/home
+          ];
+          _module.args.compileModeNvim = inputs.compile-mode-nvim;
+        };
+
         nixosConfigurations = {
           desktop = mkHost "desktop";
           laptop = mkHost "laptop";

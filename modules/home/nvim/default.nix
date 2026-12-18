@@ -1,7 +1,7 @@
 {
   config,
   pkgs,
-  inputs,
+  compileModeNvim,
   lib,
   ...
 }:
@@ -314,7 +314,7 @@ in
       (pkgs.vimUtils.buildVimPlugin {
         pname = "compile-mode-nvim";
         version = "git";
-        src = inputs.compile-mode-nvim;
+        src = compileModeNvim;
         dependencies = [ plenary-nvim ];
       })
     ];

@@ -52,7 +52,7 @@
     useUserPackages = true;
     extraSpecialArgs = { inherit inputs; };
     users.niceeli = {
-      imports = [ ../home ];
+      imports = [ inputs.self.homeModules.default ];
       niceeli.gpgKey = config.niceeli.gpgKey;
       home.stateVersion = config.system.stateVersion;
     };
