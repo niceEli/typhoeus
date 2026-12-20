@@ -38,5 +38,11 @@
       default = 1.0;
       description = "The DPI of the screen (decimal)";
     };
+
+    ff-full = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Use ffmpeg-full for ff";
+    };
   };
 }

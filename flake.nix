@@ -25,6 +25,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    ff = {
+      url = "github:niceEli/ff";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     compile-mode-nvim = {
       url = "github:ej-shafran/compile-mode.nvim";
       flake = false;

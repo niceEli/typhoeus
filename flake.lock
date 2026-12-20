@@ -92,6 +92,26 @@
         "url": "https://install.determinate.systems/determinate-nixd/tag/v3.25.0/x86_64-linux"
       }
     },
+    "ff": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797747596,
+        "narHash": "sha256-jTclgauiMZz9T8tO+jGJWtU8zh+Ua10U7HoRB9ZddPA=",
+        "owner": "niceEli",
+        "repo": "ff",
+        "rev": "40c85871631d78d03c34537de0ee100a14ccace8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "niceEli",
+        "repo": "ff",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -256,11 +276,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797096694,
-        "narHash": "sha256-v1KzB3kZJOVwoT+qkSR74HQUAibiY2IwQQ2b5mkOLv0=",
+        "lastModified": 1797738913,
+        "narHash": "sha256-COL4jEWgB6NIbF2QJkcL0/aKqn+97DN2mds1YWVi2uE=",
         "owner": "nix-community",
         "repo": "NixOS-WSL",
-        "rev": "6a2ea98aec4075b2f2c255c75727f77fee7783ff",
+        "rev": "25bb10e2517a35bcb1415aa962fd0fe36e584ca5",
         "type": "github"
       },
       "original": {
@@ -371,6 +391,7 @@
       "inputs": {
         "compile-mode-nvim": "compile-mode-nvim",
         "determinate": "determinate",
+        "ff": "ff",
         "flake-parts": "flake-parts_2",
         "home-manager": "home-manager",
         "nixos-wsl": "nixos-wsl",
